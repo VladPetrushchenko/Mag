@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Статус задач</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      height: 100vh;
+      background: 
+        linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), 
+        url("https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1740&q=80") 
+        no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .status-container {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+      width: 800px;
+      height: 500px;
+      padding: 40px 60px;
+      position: relative;
+    }
+
+    .back-arrow {
+      position: absolute;
+      top: 20px;
+      left: 25px;
+      font-size: 22px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .back-arrow:hover {
+      transform: scale(1.2);
+    }
+
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 40px;
+    }
+
+    .task {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .task-name {
+      background: #f5f5f5;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 8px 20px;
+      cursor: pointer;
+      width: 130px;
+      text-align: left;
+      transition: 0.2s;
+    }
+
+    .task-status {
+      border-radius: 6px;
+      width: 160px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      font-size: 16px;
+      color: #000;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .done { background: #4eff4e; }
+    .processing { background: #fff97b; }
+    .in-progress { background: #ffb26b; }
+    .error { background: #ff6767; }
+
+    .delete-mode .task-name {
+      border: 1.5px solid red;
+    }
+
+    .delete-btn {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #d3d3d3;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .delete-btn:hover {
+      background: #c1c1c1;
+    }
+
+    /* Вікно опису */
+    .popup {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 55%;
+      transform: translateY(-50%);
+      background: #fff;
+      border: 1px solid #ffbcbc;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+      width: 300px;
+      padding: 20px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(-50%); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="status-container">
+    <span class="back-arrow" onclick="goBack()">←</span>
+
+    <div class="task-list" id="taskList">
+      <div class="task">
+        <div class="task-name">Задача 1. Сантехнічні роботи</div>
+        <div class="task-status done" onclick="showPopup('done')">Виконано</div>
+      </div>
+
+      <div class="task">
+        <div class="task-name">Задача 2. Електромонтажні роботи</div>
+        <div class="task-status processing">В обробці</div>
+      </div>
+
+      <div class="task">
+        <div class="task-name">Задача 3. Прибудинкова територія</div>
+        <div class="task-status in-progress">В роботі</div>
+      </div>
+
+      <div class="task">
+        <div class="task-name">Задача 4. Вхідні групи та підʼїзд</div>
+        <div class="task-status error" onclick="showPopup('error')">Помилка</div>
+      </div>
+    </div>
+
+    <button class="delete-btn" onclick="activateDeleteMode()">Видалити задачу</button>
+
+    <!-- Спливаюче вікно -->
+    <div class="popup" id="popup">
+      <p id="popupText"></p>
+    </div>
+  </div>
+
+  <script>
+    let deleteMode = false;
+
+    function goBack() {
+      window.location.href = "/dashboard3";
+    }
+
+    function activateDeleteMode() {
+      if (deleteMode) return;
+
+      deleteMode = true;
+      document.getElementById("taskList").classList.add("delete-mode");
+
+      const tasks = document.querySelectorAll(".task-name");
+      tasks.forEach(task => {
+        task.onclick = () => {
+          if (deleteMode) {
+            task.parentElement.remove();
+            disableDeleteMode();
+          }
+        };
+      });
+    }
+
+    function disableDeleteMode() {
+      deleteMode = false;
+      document.getElementById("taskList").classList.remove("delete-mode");
+    }
+
+    function showPopup(type) {
+      const popup = document.getElementById("popup");
+      const text = document.getElementById("popupText");
+
+      if (type === "done") {
+        text.innerHTML = `
+          <b>Опис:</b> Були проведені сантехнічні роботи. Замінений фільтр, прочищення труб від нальоту.
+          <br><br>
+          <b>Додаткові матеріали:</b> не надано
+        `;
+      } else if (type === "error") {
+        text.innerHTML = `
+          <b>Опис:</b> Доступу до приміщення не було надано.
+          <br><br>
+          <b>Додаткові матеріали:</b> не надано
+        `;
+      }
+
+      popup.style.display = "block";
+      setTimeout(() => popup.style.display = "none", 6000);
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>SMS повідомлення</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: 
+        linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)), 
+        url("https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1740&q=80") 
+        no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      width: 850px;
+      height: 500px;
+      padding: 30px 50px;
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .back-arrow {
+      position: absolute;
+      top: 15px;
+      left: 20px;
+      font-size: 22px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .back-arrow:hover {
+      transform: scale(1.2);
+    }
+
+    /* Ліва частина */
+    .left-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 45%;
+      margin-top: 40px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 150px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      resize: none;
+    }
+
+    .send-btn {
+      margin-top: 20px;
+      background: #a9a9a9;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      padding: 10px 30px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 15px;
+    }
+
+    .send-btn:hover {
+      background: #888;
+    }
+
+    /* Права частина */
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 45%;
+      margin-top: 20px;
+    }
+
+    .message {
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #fff;
+      transition: 0.2s;
+    }
+
+    .message.delete-mode {
+      border: 1px solid #ff7b7b;
+      background: #fff0f0;
+      cursor: pointer;
+    }
+
+    .delete-btn {
+      align-self: flex-end;
+      color: red;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .delete-btn:hover {
+      text-decoration: underline;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <span class="back-arrow" onclick="goBack()">←</span>
+
+    <!-- Ліва частина -->
+    <div class="left-panel">
+      <textarea id="messageInput" placeholder="Напишіть повідомлення"></textarea>
+      <button class="send-btn" onclick="sendMessage()">Надіслати</button>
+    </div>
+
+    <!-- Права частина -->
+    <div class="right-panel" id="messageList">
+      <div class="message">27.09.2025 на об’єкті 7 був не можу</div>
+      <div class="message">03.10.2025 на об’єкті 9 буду проводити обстеження технічних об’єктів</div>
+      <div class="message">Задача №2432 - надайте, будь ласка, доступ до майданчика 2</div>
+      <a class="delete-btn" id="deleteToggle" onclick="toggleDeleteMode()">Видалити</a>
+    </div>
+  </div>
+
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('messageInput');
+      const text = input.value.trim();
+      if (text !== '') {
+        const messageList = document.getElementById('messageList');
+        const msg = document.createElement('div');
+        msg.className = 'message';
+        msg.textContent = text;
+        messageList.insertBefore(msg, messageList.lastElementChild); // Додає перед "Видалити"
+        input.value = '';
+      }
+    }
+
+    let deleteMode = false;
+
+    function toggleDeleteMode() {
+      deleteMode = !deleteMode;
+      const messages = document.querySelectorAll('.message');
+      const deleteBtn = document.getElementById('deleteToggle');
+
+      if (deleteMode) {
+        deleteBtn.textContent = 'Режим видалення активний';
+        messages.forEach(msg => {
+          msg.classList.add('delete-mode');
+          msg.addEventListener('click', deleteMessage);
+        });
+      } else {
+        deleteBtn.textContent = 'Видалити';
+        messages.forEach(msg => {
+          msg.classList.remove('delete-mode');
+          msg.removeEventListener('click', deleteMessage);
+        });
+      }
+    }
+
+    function deleteMessage(event) {
+      event.target.remove();
+    }
+  </script>
+
+</body>
+</html>

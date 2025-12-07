@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Призначені задачі</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      height: 100vh;
+      background: 
+        linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), 
+        url("https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1740&q=80") 
+        no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .main-container {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+      width: 850px;
+      height: 500px;
+      padding: 40px 60px;
+      position: relative;
+      text-align: left;
+    }
+
+    .back-arrow {
+      position: absolute;
+      top: 20px;
+      left: 25px;
+      font-size: 22px;
+      cursor: pointer;
+      transition: 0.5s;
+    }
+
+    .back-arrow:hover {
+      transform: scale(1.2);
+    }
+
+    .task-list {
+      margin-top: 50px;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .task {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .task-name {
+      background: #f5f5f5;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 8px 15px;
+      width: 130px;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: center;
+    }
+
+    .task-name:hover {
+      background: #e8e8e8;
+    }
+
+    .task-btn {
+      background: #e5e5e5;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 20px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .task-btn:hover {
+      background: #d0d0d0;
+    }
+
+    .save-btn {
+      display: block;
+      margin: 80px auto 0;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      background: #c9c9c9;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 15px;
+    }
+
+    .save-btn:hover {
+      background: #b0b0b0;
+    }
+    .in-work {
+      background: #ffb26b !important;
+      color: black;
+      font-weight: 500;
+      cursor: default;
+    }
+
+    /* Вікно опису задачі */
+    .popup {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 47%; /* стало ближче до списку */
+      transform: translateY(-50%);
+      background: white;
+      border: 1px solid #ffbcbc;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+      width: 320px;
+      padding: 20px;
+      text-align: left;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(-50%); }
+    }
+
+    .popup p {
+      margin: 6px 0;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .popup b {
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="main-container">
+    <span class="back-arrow" onclick="goBack()">←</span>
+
+    <div class="task-list">
+      <div class="task">
+        <div class="task-name" onclick="showPopup()">Задача 1. Заміна крану</div>
+        <button class="task-btn" onclick="setInWork(this)">Обрати</button>
+      </div>
+      <div class="task">
+        <div class="task-name">Задача 2. Профелактика труб</div>
+        <button class="task-btn" onclick="setInWork(this)">Обрати</button>
+      </div>
+      <div class="task">
+        <div class="task-name">Задача 3. Заміна сіфона</div>
+        <button class="task-btn" onclick="setInWork(this)">Обрати</button>
+      </div>
+      <div class="task">
+        <div class="task-name">Задача 4. Заміна бачка для унітазу</div>
+        <button class="task-btn" onclick="setInWork(this)">Обрати</button>
+      </div>
+    </div>
+
+    <button class="save-btn" onclick="showSaved()">Зберегти</button>
+
+    <!-- Спливаюче вікно -->
+    <div class="popup" id="popup">
+      <p><b>Тип задачі:</b> Сантехнічні роботи</p>
+      <p><b>Опис:</b> Заміна крану у ванній кімнаті</p>
+      <p><b>Додаткові відомості:</b> відсутні</p>
+      <p><b>ПІБ:</b> Лев Андрій Миколайович</p>
+      <p><b>Номер телефону:</b> +380 (98) 777 66 66</p>
+      <p><b>Електронна пошта:</b> aaan234@gmail.com</p>
+      <p><b>Адреса:</b> Дім 3, Підʼїзд 1, кв. 55</p>
+    </div>
+  </div>
+
+  <script>
+    function goBack() {
+      window.location.href = "/dashboard2";
+    }
+
+    function showPopup() {
+      const popup = document.getElementById("popup");
+      popup.style.display = "block";
+      setTimeout(() => popup.style.display = "none", 7000);
+    }
+
+    function setInWork(button) {
+      button.textContent = "В роботі";
+      button.classList.add("in-work");
+      button.disabled = true;
+    }
+
+    function showSaved() {
+      alert("Задачу обрано!");
+    }
+  </script>
+
+</body>
+</html>

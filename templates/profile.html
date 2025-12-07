@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Профіль користувача</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      height: 100vh;
+      background: 
+        linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), 
+        url("https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1740&q=80") 
+        no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .profile-container {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      padding: 40px 60px;
+      width: 450px;
+      position: relative;
+    }
+
+    .back-arrow {
+      font-size: 20px;
+      cursor: pointer;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .input-hint {
+      font-size: 12px;
+      color: #555;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .input-hint.visible {
+      opacity: 1;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      width: 100%;
+      background-color: #f8f8f8;
+      transition: background-color 0.3s;
+    }
+
+    input:disabled {
+      background-color: #efefef;
+      cursor: not-allowed;
+    }
+
+    .save-btn, .edit-btn {
+      border: none;
+      border-radius: 6px;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 15px; /* кнопки трохи нижче */
+    }
+
+    .save-btn {
+      background-color: #dcdcdc;
+    }
+
+    .edit-btn {
+      background-color: rgb(216, 206, 206);
+      color: red;
+      font-weight: bold;
+    }
+
+    .save-btn:hover, .edit-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* === Форма зміни пароля справа === */
+    .password-modal {
+      display: none;
+      background: white;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      width: 380px;
+      animation: fadeIn 0.3s ease;
+      text-align: center;
+      position: relative;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .password-modal h3 {
+      margin-top: 0;
+    }
+
+    .password-input {
+      position: relative;
+      width: 85%;
+      margin: 0 auto 15px;
+    }
+
+    .password-input input {
+      width: 100%;
+      padding: 8px 35px 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 10px;
+      top: 8px;
+      cursor: pointer;
+      font-size: 18px;
+      color: #666;
+      user-select: none;
+    }
+
+    .toggle-password:hover {
+      color: black;
+    }
+
+    .modal-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    .modal-buttons button {
+      border: none;
+      border-radius: 6px;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .modal-buttons .submit-btn {
+      background-color: #dcdcdc;
+    }
+
+    .modal-buttons .cancel-btn {
+      background-color: #9e696936;
+      color: red;
+    }
+
+    .modal-buttons button:hover {
+      transform: scale(1.05);
+    }
+
+    /* === Повідомлення === */
+    .alert-message {
+      display: none;
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #e8ffe8;
+      color: #2b6b2b;
+      border: 1px solid #9dd89d;
+      padding: 12px 20px;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+      font-size: 14px;
+      animation: fadeAlert 0.4s ease;
+      z-index: 3;
+    }
+
+    @keyframes fadeAlert {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="profile-container">
+    <span class="back-arrow" onclick="window.history.back()">←</span>
+
+    <form>
+      <div class="input-group">
+        <input type="text" value="Іваненко" placeholder="Прізвище" disabled>
+        <span class="input-hint">Введіть прізвище</span>
+      </div>
+
+      <div class="input-group">
+        <input type="text" value="Іван" placeholder="Ім’я" disabled>
+        <span class="input-hint">Введіть ім’я</span>
+      </div>
+
+      <div class="input-group">
+        <input type="text" value="Іванович" placeholder="По-батькові" disabled>
+        <span class="input-hint">Введіть по-батькові</span>
+      </div>
+
+      <div class="input-group">
+        <input type="text" value="+38 (068) 888 88 88" placeholder="Номер телефону" disabled>
+        <span class="input-hint">Введіть номер телефону</span>
+      </div>
+
+      <div class="input-group">
+        <input type="email" value="ivannn101@gmail.com" placeholder="Email" disabled>
+        <span class="input-hint">Введіть Email</span>
+      </div>
+
+      <div class="input-group">
+        <input type="text" value="3 / 2 / 201" placeholder="Дім, Під’їзд, Кв." disabled>
+      </div>
+
+      <div style="display: flex; justify-content: space-between;">
+        <button type="button" class="save-btn" onclick="toggleEdit()">Редагувати</button>
+        <button type="button" class="edit-btn" onclick="togglePasswordModal()">Змінити пароль</button>
+      </div>
+    </form>
+
+    <!-- Повідомлення -->
+    <div class="alert-message" id="alertMessage">
+      Пароль успішно було змінено!
+    </div>
+  </div>
+
+  <!-- Форма зміни паролю праворуч -->
+  <div class="password-modal" id="passwordForm">
+    <h3>Зміна пароля</h3>
+
+    <div class="password-input">
+      <input type="password" id="currentPass" placeholder="Введіть поточний пароль">
+      <span class="toggle-password" onclick="toggleVisibility('currentPass', this)">О</span>
+    </div>
+
+    <div class="password-input">
+      <input type="password" id="newPass" placeholder="Введіть новий пароль">
+      <span class="toggle-password" onclick="toggleVisibility('newPass', this)">О</span>
+    </div>
+
+    <div class="password-input">
+      <input type="password" id="confirmPass" placeholder="Підтвердіть пароль">
+      <span class="toggle-password" onclick="toggleVisibility('confirmPass', this)">О</span>
+    </div>
+
+    <div class="modal-buttons">
+      <button class="submit-btn" onclick="changePassword()">Змінити</button>
+      <button class="cancel-btn" onclick="cancelChange()">Відмінити</button>
+    </div>
+  </div>
+
+  <script>
+    function togglePasswordModal() {
+      const modal = document.getElementById("passwordForm");
+      modal.style.display = (modal.style.display === "block") ? "none" : "block";
+    }
+
+    function showAlert() {
+      const alertBox = document.getElementById("alertMessage");
+      alertBox.style.display = "block";
+      setTimeout(() => alertBox.style.display = "none", 4000);
+    }
+
+    function changePassword() {
+      document.getElementById("passwordForm").style.display = "none";
+      showAlert();
+    }
+
+    function cancelChange() {
+      document.getElementById("passwordForm").style.display = "none";
+      showAlert();
+    }
+
+    function toggleEdit() {
+      const inputs = document.querySelectorAll('input[type="text"], input[type="email"]');
+      const hints = document.querySelectorAll('.input-hint');
+      inputs.forEach(input => {
+        input.disabled = !input.disabled;
+        input.style.backgroundColor = input.disabled ? "#efefef" : "#fff";
+      });
+      hints.forEach(hint => hint.classList.toggle('visible'));
+    }
+
+    function toggleVisibility(fieldId, icon) {
+      const field = document.getElementById(fieldId);
+      if (field.type === "password") {
+        field.type = "text";
+        icon.textContent = "Х";
+      } else {
+        field.type = "password";
+        icon.textContent = "О";
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Планове техобслуговування</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      height: 100vh;
+      background: 
+        linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), 
+        url("https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1740&q=80") 
+        no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .main-container {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+      width: 800px;
+      height: 500px;
+      padding: 40px 60px;
+      position: relative;
+      text-align: center;
+    }
+
+    .back-arrow {
+      position: absolute;
+      top: 20px;
+      left: 25px;
+      font-size: 22px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .back-arrow:hover {
+      transform: scale(1.2);
+    }
+
+    .date-input {
+      font-size: 18px;
+      text-align: center;
+      padding: 8px 12px;
+      border: 1px solid #aaa;
+      border-radius: 6px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .date-label {
+      display: block;
+      margin-top: 6px;
+      font-size: 13px;
+      color: #444;
+      font-style: italic;
+    }
+
+    .task-list {
+      margin-top: 40px;
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .task {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    .task-name, .task-time {
+      background: #f5f5f5;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 8px 15px;
+      width: 120px;
+      text-align: center;
+      font-size: 15px;
+    }
+
+    .task-status {
+      border-radius: 6px;
+      width: 160px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      font-size: 16px;
+      color: #000;
+      text-align: center;
+    }
+
+    .done { background: #4eff4e; }
+    .in-progress { background: #ffb26b; }
+    .error { background: #ff6767; }
+  </style>
+</head>
+<body>
+
+  <div class="main-container">
+    <span class="back-arrow" onclick="goBack()">←</span>
+
+    <input type="date" id="dateInput" class="date-input" onchange="showTasks()">
+    <label class="date-label">Оберіть дату</label>
+
+    <div class="task-list" id="taskList">
+      <div class="task">
+        <div class="task-name">Задача 1. Сантехнічні роботи</div>
+        <div class="task-status done">Виконано</div>
+        <div class="task-time">12:00</div>
+      </div>
+
+      <div class="task">
+        <div class="task-name">Задача 3. Прибудинкова територія </div>
+        <div class="task-status in-progress">В роботі</div>
+        <div class="task-time">17:30</div>
+      </div>
+
+      <div class="task">
+        <div class="task-name">Задача 4. Вхідні групи та підʼїзд</div>
+        <div class="task-status error">Помилка</div>
+        <div class="task-time">14:00</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function goBack() {
+      window.location.href = "/dashboard3"; // повернення до головної
+    }
+
+    function showTasks() {
+      const taskList = document.getElementById("taskList");
+      taskList.style.display = "flex";
+    }
+  </script>
+
+</body>
+</html>

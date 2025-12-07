@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Перевірка звернень</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)), 
+                  url('https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1740&q=80') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: rgba(255,255,255,0.9);
+      border-radius: 12px;
+      padding: 40px 60px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      width: 850px;
+      min-height: 500px;
+      position: relative;
+    }
+
+    .back-arrow {
+      position: absolute;
+      top: 15px;
+      left: 20px;
+      font-size: 28px;
+      text-decoration: none;
+      color: black;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .back-arrow:hover {
+      transform: scale(1.1);
+    }
+
+    .task-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 25px 0;
+    }
+
+    .task-name, .task-type {
+      border: 1px solid #000;
+      border-radius: 4px;
+      padding: 8px 16px;
+      background: white;
+      width: 180px;
+      text-align: center;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .task-type {
+      width: 260px;
+      cursor: default;
+    }
+
+    .task-name:hover {
+      background: #f1f1f1;
+    }
+
+    .task-buttons {
+      display: flex;
+      gap: 15px;
+      width: 220px;
+      justify-content: center;
+    }
+
+    button {
+      border: 1px solid #888;
+      border-radius: 5px;
+      padding: 6px 14px;
+      cursor: pointer;
+      background: white;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #f0f0f0;
+      transform: scale(1.05);
+    }
+
+    .info-box {
+      display: none;
+      position: absolute;
+      top: 60px;
+      left: 370px;
+      background: white;
+      border: 1px solid red;
+      border-radius: 8px;
+      padding: 15px 20px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+      width: 380px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .info-box b {
+      font-weight: 600;
+    }
+
+    .status-text {
+      font-weight: 600;
+    }
+
+    .confirmed {
+      color: green;
+    }
+
+    .cancelled {
+      color: red;
+    }
+
+    .save-btn {
+      display: block;
+      margin: 180px auto 0 auto;
+      background: #a9a9a9;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 25px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .save-btn:hover {
+      background: #8c8c8c;
+      transform: scale(1.05);
+    }
+
+    .alert-message {
+      display: none;
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #e8ffe8;
+      color: #2b6b2b;
+      border: 1px solid #9dd89d;
+      padding: 12px 20px;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+      font-size: 14px;
+      animation: fadeAlert 0.4s ease;
+      z-index: 3;
+    }
+
+    @keyframes fadeAlert {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <a href="dashboard3" class="back-arrow">←</a>
+
+    <!-- Задачі -->
+    <div class="task-row">
+      <div class="task-name" onclick="showInfo()">Задача 1</div>
+      <div class="task-type">Сантехнічні роботи</div>
+      <div class="task-buttons">
+        <button onclick="confirmTask(this)">Підтвердити</button>
+        <button onclick="cancelTask(this)">Скасувати</button>
+      </div>
+    </div>
+
+    <div class="task-row">
+      <div class="task-name">Задача 2</div>
+      <div class="task-type">Вихідні труби</div>
+      <div class="task-buttons">
+        <button onclick="confirmTask(this)">Підтвердити</button>
+        <button onclick="cancelTask(this)">Скасувати</button>
+      </div>
+    </div>
+
+    <div class="task-row">
+      <div class="task-name">Задача 3</div>
+      <div class="task-type">Електромонтажні роботи</div>
+      <div class="task-buttons">
+        <button onclick="confirmTask(this)">Підтвердити</button>
+        <button onclick="cancelTask(this)">Скасувати</button>
+      </div>
+    </div>
+
+    <div class="task-row">
+      <div class="task-name">Задача 4</div>
+      <div class="task-type">Вхідні групи та підʼїзд</div>
+      <div class="task-buttons">
+        <button onclick="confirmTask(this)">Підтвердити</button>
+        <button onclick="cancelTask(this)">Скасувати</button>
+      </div>
+    </div>
+
+    <!-- Випливаюче вікно -->
+    <div class="info-box" id="infoBox">
+      <b>Тип задачі:</b> Сантехнічні роботи<br>
+      <b>Опис:</b> Заміна крану<br>
+      <b>Додаткові відомості:</b> не надано<br>
+      <b>ПІБ:</b> Голуб Борис Андрійович<br>
+      <b>Номер телефону:</b> +380 (96) 911 18 16<br>
+      <b>Електронна пошта:</b> plla12s@gmail.com<br>
+      <b>Адреса:</b> Дім 2, Підʼїзд 2, кв 122
+    </div>
+
+    <!-- Кнопка збереження -->
+    <button class="save-btn" onclick="showAlert()">Зберегти</button>
+
+    <!-- Повідомлення -->
+    <div class="alert-message" id="alertMessage">
+      Дії збереглися!
+    </div>
+  </div>
+
+  <script>
+    // Показати вікно з інформацією
+    function showInfo() {
+      const box = document.getElementById("infoBox");
+      box.style.display = box.style.display === "block" ? "none" : "block";
+    }
+
+    // Підтвердити
+    function confirmTask(button) {
+      const parent = button.parentElement;
+      parent.innerHTML = '<span class="status-text confirmed">Підтверджено</span>';
+    }
+
+    // Скасувати
+    function cancelTask(button) {
+      const parent = button.parentElement;
+      parent.innerHTML = '<span class="status-text cancelled">Скасовано</span>';
+    }
+
+    // Показати повідомлення
+    function showAlert() {
+      const alertBox = document.getElementById("alertMessage");
+      alertBox.style.display = "block";
+      setTimeout(() => {
+        alertBox.style.display = "none";
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Надсилання повідомлень</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)),
+        url('https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1740&q=80')
+        no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: rgba(255,255,255,0.9);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      padding: 40px 60px;
+      width: 900px;
+      min-height: 520px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .back-arrow {
+      position: absolute;
+      top: 15px;
+      left: 20px;
+      font-size: 28px;
+      color: black;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .back-arrow:hover {
+      transform: scale(1.1);
+    }
+
+    /* Верхній рядок пошуку */
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    input[type="text"] {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #aaa;
+      font-size: 14px;
+      width: 240px;
+    }
+
+    .search-btn {
+      padding: 8px 14px;
+      border: none;
+      background: #a9a9a9;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .search-btn:hover {
+      background: #8c8c8c;
+      transform: scale(1.05);
+    }
+
+    /* Список результатів */
+    .result-box {
+      display: none;
+      position: absolute;
+      top: 100px;
+      left: 90px;
+      background: white;
+      border: 1px solid red;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 14px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      width: 250px;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .result-box div {
+      padding: 4px 0;
+      border-bottom: 1px dashed #aaa;
+    }
+
+    .result-box div:last-child {
+      border-bottom: none;
+    }
+
+    .result-box div:hover {
+      background: #f5f5f5;
+    }
+
+    /* Поле повідомлення */
+    textarea {
+      width: 400px;
+      height: 300px;
+      border-radius: 6px;
+      border: 1px solid #aaa;
+      padding: 10px;
+      font-size: 14px;
+      resize: none;
+      font-family: sans-serif;
+    }
+
+    /* Основний контент */
+    .main-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex: 1;
+    }
+
+    .left-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 25px;
+      flex: 1;
+    }
+
+    .right-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex: 1;
+    }
+
+    .send-btn {
+      color: red;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .send-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .delete-btn {
+      color: red;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .delete-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Повідомлення справа */
+    .messages {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .msg {
+      background: white;
+      border: 1px solid #aaa;
+      border-radius: 6px;
+      padding: 10px 14px;
+      width: 280px;
+      font-size: 14px;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .msg.highlight {
+      background: #ffecec;
+      border: 2px solid red;
+    }
+
+    .alert-message {
+      display: none;
+      position: absolute;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #e8ffe8;
+      color: #2b6b2b;
+      border: 1px solid #9dd89d;
+      padding: 10px 20px;
+      border-radius: 8px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <a href="dashboard3" class="back-arrow">←</a>
+
+    <div class="search-row">
+      <input type="text" id="searchInput" placeholder="Введіть ПІБ отримувача">
+      <button class="search-btn" onclick="searchName()">Пошук</button>
+    </div>
+
+    <div id="resultBox" class="result-box">
+      <div onclick="selectName('Шевченко Іван Олегович')">Шевченко Іван Олегович</div>
+      <div onclick="selectName('Шевченко Олена Андріївна')">Шевченко Олена Андріївна</div>
+    </div>
+
+    <div class="main-content">
+      <div class="left-side">
+        <textarea id="messageInput" placeholder="Напишіть повідомлення"></textarea>
+        <div class="send-btn" onclick="sendMessage()">Надіслати</div>
+      </div>
+
+      <div class="right-side">
+        <div class="messages" id="messagesContainer">
+          <div class="msg">Нагадуємо, що до 25.09 необхідно сплатити рахунок за комунальні послуги.</div>
+          <div class="msg">Ваша заявка №57 прийнята в обробку. Орієнтовний час прибуття майстра — 14:00.</div>
+          <div class="msg">Ваш запит щодо заміни крана передано сантехніку. Очікуйте повідомлення про час візиту.</div>
+        </div>
+        <div class="delete-btn" onclick="deleteMessage()">Видалити</div>
+      </div>
+    </div>
+
+    <div id="alertBox" class="alert-message">Повідомлення надіслано!</div>
+  </div>
+
+  <script>
+    function searchName() {
+      const input = document.getElementById('searchInput').value.trim().toLowerCase();
+      const resultBox = document.getElementById('resultBox');
+      resultBox.style.display = input === 'шевченко' ? 'block' : 'none';
+    }
+
+    function selectName(name) {
+      document.getElementById('searchInput').value = name;
+      document.getElementById('resultBox').style.display = 'none';
+    }
+
+    function sendMessage() {
+      const msgField = document.getElementById('messageInput').value.trim();
+      const alertBox = document.getElementById('alertBox');
+      if (msgField) {
+        alertBox.style.display = 'block';
+        setTimeout(() => alertBox.style.display = 'none', 3000);
+      }
+    }
+
+    function deleteMessage() {
+      const messages = document.querySelectorAll('.msg');
+      messages.forEach(msg => {
+        msg.classList.toggle('highlight');
+        msg.onclick = () => msg.remove();
+      });
+    }
+  </script>
+
+</body>
+</html>

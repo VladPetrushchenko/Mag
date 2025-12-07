@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Подати звернення</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      height: 100vh;
+      background: 
+        linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), 
+        url("https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1740&q=80") 
+        no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .request-container {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+      width: 800px;
+      height: 600px;
+      padding: 40px 60px;
+      position: relative;
+    }
+
+    .back-arrow {
+      position: absolute;
+      top: 20px;
+      left: 25px;
+      font-size: 22px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .back-arrow:hover {
+      transform: scale(1.2);
+    }
+
+    label {
+      display: block;
+      margin-top: 20px;
+      font-weight: 600;
+    }
+
+    .field {
+      width: 300px;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .field:focus {
+      outline: 2px solid #a6a6a6;
+    }
+
+    .dropdown {
+      display: none;
+      margin-top: 8px;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      background: #fff;
+      width: 300px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .dropdown div {
+      padding: 8px 10px;
+      cursor: pointer;
+      border-bottom: 1px solid #eee;
+    }
+
+    .dropdown div:hover {
+      background: #f3f3f3;
+    }
+
+    textarea {
+      width: 300px;
+      height: 100px;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      resize: none;
+      padding: 8px;
+    }
+
+    .hint {
+      color: red;
+      font-size: 12px;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .file-upload {
+      margin-top: 20px;
+    }
+
+    .file-input {
+      border: 1px solid #ccc;
+      padding: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 10px 20px;
+      background: #d3d3d3;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .submit-btn:hover {
+      background: #c1c1c1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="request-container">
+    <span class="back-arrow" onclick="goBack()">←</span>
+
+    <!-- Тип звернення -->
+    <label>Тип звернення</label>
+    <input type="text" class="field" id="typeField" placeholder="Оберіть тип звернення" readonly onclick="toggleDropdown()">
+    <div class="hint" id="typeHint">Оберіть тип звернення</div>
+    <div class="dropdown" id="dropdown">
+      <div onclick="selectType('Сантехнічні роботи')">Сантехнічні роботи</div>
+      <div onclick="selectType('Електромонтажні роботи')">Електромонтажні роботи</div>
+      <div onclick="selectType('Опалення та водопостачання')">Опалення та водопостачання</div>
+      <div onclick="selectType('Прибудинкова територія')">Прибудинкова територія</div>
+      <div onclick="selectType('Вхідні групи та під’їзд')">Вхідні групи та під’їзд</div>
+      <div onclick="selectType('Інше')">Інше</div>
+    </div>
+
+    <!-- Опис проблеми -->
+    <label>Опис проблеми</label>
+    <textarea id="problemField" placeholder="Опишіть проблему" onclick="showHint('problemHint')"></textarea>
+    <div class="hint" id="problemHint">Опишіть проблему</div>
+
+    <!-- Завантаження файлу -->
+    <div class="file-upload">
+      <label>Файл</label>
+      <input type="file" id="fileInput" class="file-input" onclick="showHint('fileHint')">
+      <div class="hint" id="fileHint">Додайте файл</div>
+    </div>
+
+    <!-- Кнопка Надіслати -->
+    <button class="submit-btn" onclick="submitRequest()">Надіслати</button>
+  </div>
+
+  <script>
+    function goBack() {
+      window.location.href = "/dashboard";
+    }
+
+    function toggleDropdown() {
+      const dropdown = document.getElementById("dropdown");
+      const hint = document.getElementById("typeHint");
+      dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+      hint.style.display = "block";
+    }
+
+    function selectType(type) {
+      document.getElementById("typeField").value = type;
+      document.getElementById("dropdown").style.display = "none";
+      document.getElementById("typeHint").style.display = "none";
+    }
+
+    function showHint(id) {
+      document.getElementById(id).style.display = "block";
+    }
+
+    function submitRequest() {
+      alert("Звернення відправлено!");
+      document.getElementById("typeField").value = "";
+      document.getElementById("problemField").value = "";
+      document.getElementById("fileInput").value = "";
+      document.querySelectorAll(".hint").forEach(h => h.style.display = "none");
+    }
+
+    // Закрити випадаюче меню при кліку поза ним
+    document.addEventListener("click", (event) => {
+      const dropdown = document.getElementById("dropdown");
+      const field = document.getElementById("typeField");
+      if (!dropdown.contains(event.target) && !field.contains(event.target)) {
+        dropdown.style.display = "none";
+      }
+    });
+  </script>
+
+</body>
+</html>
